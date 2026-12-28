@@ -1,0 +1,10 @@
+target/
+*.iml
+.idea/
+.vscode/
+*.log
+docker/.env
+docker/sql/tmp/
+docs/
+.DS_Store
+Thumbs.db
