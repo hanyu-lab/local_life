@@ -1,4 +1,4 @@
-/*0：抢购成功（执行 DECR 库存 + SADD 记录用户）
+--[[0：抢购成功（执行 DECR 库存 + SADD 记录用户）
 
 
   1：场次不存在或未上线（status ~= 'LIVE'）
@@ -13,13 +13,13 @@
   4：库存不足（库存 key 不存在或 <= 0）
 
 
-  5：已抢购过（SISMEMBER == 1，一人一单）*/
+  5：已抢购过（SISMEMBER == 1，一人一单）]]
 
-local itemKey=KEYS[1]//包含字段 status、startTime、endTime
-local stockKey=KEYS[2]//库存key
-local usersKey=KEYS[3]//用户id集合key
-local userId=ARGV[1]//用户id
-local nowMs=ARGV[2]//当前时间毫秒
+local itemKey=KEYS[1] -- 包含字段 status、startTime、endTime
+local stockKey=KEYS[2] -- 库存key
+local usersKey=KEYS[3] -- 用户id集合key
+local userId=ARGV[1] -- 用户id
+local nowMs=ARGV[2] -- 当前时间毫秒
 
 
 local info = redis.call('HMGET',itemKey,'status','startTime','endTime')
